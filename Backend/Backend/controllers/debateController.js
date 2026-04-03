@@ -46,7 +46,11 @@ Make it engaging and thought-provoking. Challenge the user to think deeply.
     });
   } catch (error) {
     console.error("Debate start error:", error);
-    res.status(500).json({ message: "Failed to start debate" });
+    res.status(500).json({
+      message: "Failed to start debate",
+      error: error.message || "Unknown error",
+      stack: process.env.NODE_ENV !== "production" ? error.stack : undefined
+    });
   }
 };
 
@@ -110,7 +114,11 @@ Be respectful but intellectually challenging. Force the student to think critica
     });
   } catch (error) {
     console.error("Debate respond error:", error);
-    res.status(500).json({ message: "Failed to generate response" });
+    res.status(500).json({
+      message: "Failed to generate response",
+      error: error.message || "Unknown error",
+      stack: process.env.NODE_ENV !== "production" ? error.stack : undefined
+    });
   }
 };
 
@@ -170,7 +178,11 @@ Return ONLY valid JSON (no markdown):
     res.status(200).json({ feedback });
   } catch (error) {
     console.error("Debate feedback error:", error);
-    res.status(500).json({ message: "Failed to generate feedback" });
+    res.status(500).json({
+      message: "Failed to generate feedback",
+      error: error.message || "Unknown error",
+      stack: process.env.NODE_ENV !== "production" ? error.stack : undefined
+    });
   }
 };
 
