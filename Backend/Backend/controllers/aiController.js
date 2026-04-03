@@ -30,7 +30,8 @@ ${userContent}
 
     res.status(200).json({ enhancedContent });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Enhance Professional Summary Error:", error);
+    res.status(500).json({ message: error.message || "Failed to enhance summary" });
   }
 };
 
@@ -63,7 +64,8 @@ ${userContent}
 
     res.status(200).json({ enhancedContent });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Enhance Job Description Error:", error);
+    res.status(500).json({ message: error.message || "Failed to enhance description" });
   }
 };
 
@@ -154,6 +156,7 @@ ${resumeText}
 
     res.status(201).json({ resume: newResume });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Upload Resume Error:", error);
+    res.status(500).json({ message: error.message || "Failed to process resume" });
   }
 };
